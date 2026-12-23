@@ -2,6 +2,8 @@
 
 Estilo de revista de moda, con una portada que toma el color del esmalte que elegís.
 
+**[Probala online](https://nachoggarcia1.github.io/demo-estetica/)**
+
 ![Captura de la página](captura.png)
 
 ## Qué tiene
@@ -13,7 +15,7 @@ Estilo de revista de moda, con una portada que toma el color del esmalte que ele
 
 ## Cómo verla
 
-Descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
+Entrá a [nachoggarcia1.github.io/demo-estetica/](https://nachoggarcia1.github.io/demo-estetica/), o descargá el repositorio y abrí `index.html` en el navegador. No hay que instalar nada.
 
 ## Reservas
 
