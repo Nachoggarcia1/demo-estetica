@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laca estética demo</title>
+<meta name="claude:search" content="Landing de muestra para un centro de estética ficticio con estilo de revista de moda: un título gigante y una portada que toma el color del esmalte que elegís. Tiene un probador de uñas sobre una mano dibujada (color, forma, terminación y tono de piel) y otro de pestañas y cejas sobre un ojo dibujado, un menú de servicios con precios, y la reserva del turno por profesional y horario conectada a una plataforma de turnos. Plantilla de sitio web para salón de belleza, manicura, lash studio o centro de estética.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800;6..96,900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#130a0e);
+--ink:light-dark(#1d0d13,#fbeef2);
+--soft:light-dark(#7a5562,#cfa9b6);
+--rule:light-dark(#ecd3da,#3a2029);
+--polish:#9b1030;--on:#fff;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(40px,6vw,84px)}
+h3{font-size:26px;font-weight:500}
+p{margin:0}
+a{color:inherit}
+svg{display:block;max-width:100%}
+button,input{font:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--polish);color:var(--on);font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .6s var(--ease),color .6s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.inv{background:var(--on);color:var(--polish)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sample{font-size:13px;opacity:.75}
+
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:24px;min-height:62px;max-width:1240px;margin-inline:auto}
+.logo{font:900 30px "Bodoni Moda",serif;text-decoration:none;letter-spacing:-.03em}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--soft)}nav ul a:hover{color:var(--ink)}
+@media(max-width:780px){nav ul{display:none}nav .btn{margin-left:auto;min-height:44px;padding:0 20px}}
+
+/* cover: takes the polish colour */
+.cover{background:var(--polish);color:var(--on);transition:background-color .7s var(--ease),color .7s;padding-top:clamp(18px,3vw,36px);overflow:hidden}
+.mast{font:900 clamp(110px,25vw,380px)/.74 "Bodoni Moda",serif;letter-spacing:-.06em;margin:0 0 clamp(18px,3vw,40px) -.04em;white-space:nowrap}
+.issue{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;padding:10px 0;font-size:15px;margin-bottom:clamp(24px,4vw,52px)}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.art{position:relative;aspect-ratio:1/1;max-height:600px;width:100%;display:grid;place-items:center}
+.art svg{width:100%;height:100%}
+.art .halo{position:absolute;inset:6%;border-radius:50%;background:var(--on);opacity:.12;transition:background-color .7s}
+.tabs{display:flex;gap:6px;margin-bottom:22px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--on);color:var(--polish);border-color:var(--on)}
+.cover h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;margin-bottom:12px}
+.cname{font-size:18px;margin-bottom:20px;min-height:1.6em}
+.ctl h3{font:600 14px "Instrument Sans",sans-serif;letter-spacing:0;margin:18px 0 8px;opacity:.85}
+.bottles{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin;scroll-snap-type:x mandatory}
+.bottles button{flex:none;scroll-snap-align:start;width:44px;height:72px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;transition:transform .2s var(--ease)}
+.bottles button:hover{transform:translateY(-4px)}
+.bottles button[aria-pressed=true]{transform:translateY(-8px)}
+.bottles button[aria-pressed=true] .bring{opacity:1}
+.bottles svg{width:44px;height:72px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 45%,transparent);background:transparent;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--polish);border-color:var(--on);font-weight:600}
+.skins{display:flex;gap:8px}
+.skins button{width:42px;height:42px;border-radius:50%;border:2px solid color-mix(in srgb,currentColor 40%,transparent);cursor:pointer;padding:0}
+.skins button[aria-pressed=true]{box-shadow:0 0 0 3px var(--polish),0 0 0 5px var(--on)}
+.cover .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.coat{transform-box:fill-box;transform-origin:50% 100%;animation:coat .5s var(--ease) both}
+@keyframes coat{from{opacity:0;transform:scaleY(.15)}}
+.lash{animation:lash .5s var(--ease) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes lash{from{opacity:0;transform:scaleY(.2)}}
+
+/* menu of services */
+.menu .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.menu .head p{max-width:42ch;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,80px)}
+.cat h3{font-size:clamp(30px,3.4vw,42px);font-weight:800;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.svc{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:inherit;text-align:left;cursor:pointer}
+.svc .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--soft);align-self:center;transition:background-color .2s}
+.svc[aria-pressed=true] .dot{background:var(--polish);border-color:var(--polish);box-shadow:0 0 0 3px color-mix(in srgb,var(--polish) 25%,transparent)}
+.svc b{font-weight:600;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.svc b::after{content:"";flex:1;border-bottom:1.5px dotted var(--soft);transform:translateY(-4px);min-width:20px}
+.svc .pr{font:800 22px "Bodoni Moda",serif}
+.svc small{grid-column:2/4;color:var(--soft);font-size:15px}
+.svc:hover b{text-decoration:underline;text-decoration-thickness:1px}
+
+/* booking */
+.book{border-top:1px solid var(--rule)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,4vw,64px);align-items:start}
+@media(max-width:920px){.book .wrap{grid-template-columns:minmax(0,1fr)}}
+.step{font:600 15px "Instrument Sans",sans-serif;color:var(--soft);margin:30px 0 12px}
+.pros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pros button{display:grid;justify-items:start;gap:8px;padding:14px;border-radius:18px;border:1.5px solid var(--rule);background:transparent;color:inherit;cursor:pointer;text-align:left}
+.pros button i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 22px "Bodoni Moda",serif;font-style:normal;color:#fff}
+.pros button b{font-weight:600}
+.pros button small{color:var(--soft);font-size:14px;line-height:1.3}
+.pros button[aria-pressed=true]{border-color:var(--polish);box-shadow:inset 0 0 0 1.5px var(--polish)}
+.pros button:disabled{opacity:.35;cursor:not-allowed}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.days button{flex:none;scroll-snap-align:start;width:66px;min-height:76px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:inherit;cursor:pointer;line-height:1.1}
+.days button small{display:block;font-size:13px;color:var(--soft)}
+.days button b{font:800 26px "Bodoni Moda",serif}
+.days button[aria-pressed=true]{background:var(--polish);color:var(--on);border-color:var(--polish)}
+.days button[aria-pressed=true] small{color:inherit;opacity:.8}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.times button{min-height:48px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:inherit;cursor:pointer;font-weight:600}
+.times button[aria-pressed=true]{background:var(--polish);color:var(--on);border-color:var(--polish)}
+.times p{grid-column:1/-1;color:var(--soft)}
+.ticket{position:sticky;top:86px;background:var(--polish);color:var(--on);border-radius:28px;padding:clamp(22px,2.6vw,32px);transition:background-color .7s,color .7s}
+@media(max-width:920px){.ticket{position:static}}
+.ticket h2{font-size:40px;margin-bottom:16px}
+.ticket .look{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1.5px solid currentColor;margin-bottom:16px}
+.ticket .look svg{width:52px;height:52px;flex:none}
+.ticket dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px}
+.ticket dt{opacity:.75}.ticket dd{margin:0;font-weight:600}
+.ticket .tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0;padding-top:16px;border-top:1.5px solid currentColor}
+.ticket .tot b{font:900 40px "Bodoni Moda",serif;letter-spacing:-.03em}
+.ticket form{display:grid;gap:10px}
+.ticket label{display:grid;gap:4px;font-size:14px;opacity:.9}
+.ticket input{min-height:50px;border-radius:14px;border:0;padding:0 14px;font-size:16px;background:#fff;color:#1d0d13}
+.ticket .btn{background:var(--on);color:var(--polish);margin-top:4px}
+
+/* rules */
+.rules{background:var(--ink);color:var(--paper)}
+.rules .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(24px,4vw,48px)}
+.rules b{display:block;font:900 clamp(56px,6vw,84px)/1 "Bodoni Moda",serif;letter-spacing:-.04em;margin-bottom:10px}
+.rules p{opacity:.8}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:end}
+.visit dl{margin:22px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px}
+.visit dt{color:var(--soft)}.visit dd{margin:0;font-weight:600}
+footer{border-top:1px solid var(--rule);padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:14px;z-index:30;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#top">laca</a>
+    <ul>
+      <li><a href="#probador">Probador</a></li>
+      <li><a href="#menu">Servicios</a></li>
+      <li><a href="#turno">Turnos</a></li>
+      <li><a href="#llegar">Dónde estamos</a></li>
+    </ul>
+    <a class="btn" href="#turno">Sacar turno</a>
+  </div>
+</nav>
+
+<header class="cover band" id="top">
+  <div class="wrap">
+    <div class="mast" aria-hidden="true">laca</div>
+    <div class="issue"><span>Estética en General Roca</span><span>Uñas, pestañas, cejas, depilación y facial</span><span id="issueColor"></span></div>
+    <div class="stage" id="probador">
+      <div class="art"><div class="halo"></div><svg id="art" viewBox="0 0 400 400" role="img" aria-label="Vista previa del diseño elegido"></svg></div>
+      <div class="ctl">
+        <h1>Probalo acá, reservalo en un minuto</h1>
+        <div class="tabs" role="tablist" aria-label="Qué querés probar">
+          <button type="button" role="tab" id="tabN" aria-selected="true" aria-controls="ctlN">Uñas</button>
+          <button type="button" role="tab" id="tabL" aria-selected="false" aria-controls="ctlL">Pestañas y cejas</button>
+        </div>
+        <p class="cname" id="cname" aria-live="polite"></p>
+        <div id="ctlN" role="tabpanel" aria-labelledby="tabN">
+          <h3>Color</h3><div class="bottles" id="sw" role="group" aria-label="Color de esmalte"></div>
+          <h3>Forma</h3><div class="seg" id="shape" role="group" aria-label="Forma"></div>
+          <h3>Terminación</h3><div class="seg" id="finish" role="group" aria-label="Terminación"></div>
+          <h3>Tono de piel</h3><div class="skins" id="skin" role="group" aria-label="Tono de piel"></div>
+        </div>
+        <div id="ctlL" role="tabpanel" aria-labelledby="tabL" hidden>
+          <h3>Pestañas</h3><div class="seg" id="lashes" role="group" aria-label="Estilo de pestañas"></div>
+          <h3>Cejas</h3><div class="seg" id="brows" role="group" aria-label="Estilo de cejas"></div>
+          <h3>Tono de piel</h3><div class="skins" id="skin2" role="group" aria-label="Tono de piel"></div>
+        </div>
+        <div class="acts"><button class="btn inv" type="button" id="useLook">Sumar este diseño al turno</button></div>
+        <p class="sample" style="margin-top:14px">Centro, colores y precios de muestra.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>El menú</h2>
+      <p>Marcá todo lo que te querés hacer, aunque sea de distintas áreas. Sumamos el tiempo y el precio, y solo te mostramos los horarios donde entra completo.</p>
+    </div>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="book band" id="turno">
+  <div class="wrap">
+    <div>
+      <h2>Tu turno</h2>
+      <p class="step">Con quién</p>
+      <div class="pros" id="pros" role="group" aria-label="Profesional"></div>
+      <p class="step">Qué día</p>
+      <div class="days" id="days" role="group" aria-label="Día"></div>
+      <p class="step" id="tlabel">Horarios</p>
+      <div class="times" id="times" role="group" aria-label="Horario"></div>
+      <p class="sample" id="src" style="margin-top:12px"></p>
+    </div>
+    <aside class="ticket" id="ticket" aria-label="Resumen del turno"></aside>
+  </div>
+</section>
+
+<section class="rules band">
+  <div class="wrap">
+    <h2>Antes de venir</h2>
+    <div class="grid">
+      <div><b>30%</b><p>de seña al reservar, por Mercado Pago o transferencia. El resto se paga en el centro.</p></div>
+      <div><b>10′</b><p>de tolerancia. Pasado ese tiempo puede que no entre el servicio completo.</p></div>
+      <div><b>24 h</b><p>antes podés cambiar o cancelar el turno, y la seña queda para el próximo.</p></div>
+      <div><b>7 días</b><p>de garantía en uñas y extensiones: si algo se levanta, lo arreglamos sin cargo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit band" id="llegar">
+  <div class="wrap">
+    <div>
+      <h2>Dónde estamos</h2>
+      <dl>
+        <dt>Dirección</dt><dd>Centro, General Roca, Río Negro</dd>
+        <dt>Horario</dt><dd>Lunes a sábado, de 9 a 20 h</dd>
+        <dt>WhatsApp</dt><dd>298 455 5555</dd>
+        <dt>Instagram</dt><dd>@laca.estetica</dd>
+      </dl>
+      <p class="sample" style="margin-top:14px">Dirección y contacto de muestra.</p>
+    </div>
+    <div>
+      <h3 style="font-size:clamp(28px,3vw,40px);font-weight:800">¿Casamiento, egreso o fiesta?</h3>
+      <p style="color:var(--soft);margin:12px 0 20px">Reservá para vos y tus amigas en el mismo horario, con una profesional cada una.</p>
+      <a class="btn" href="#turno">Sacar turno</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>laca estética · General Roca</span><span>Turnos conectados a la plataforma de reservas</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= CONFIG DEL LOCAL ================= */
+const CLUB = {
+  slug: 'laca-estetica',
+  nombre: 'laca',
+  // URL de la API pública de la plataforma. Vacío = modo demo con turnos simulados.
+  api: '',
+  abre: 9, cierra: 20,
+  senaPorcentaje: 30,
+  servicios: [
+    { id: 'semi', c: 'Uñas', n: 'Esmaltado semipermanente', d: 'Dura entre 2 y 3 semanas', m: 60, p: 14000 },
+    { id: 'kap', c: 'Uñas', n: 'Kapping en gel', d: 'Refuerza la uña natural', m: 75, p: 18000 },
+    { id: 'esc', c: 'Uñas', n: 'Uñas esculpidas', d: 'Soft gel, largo a elección', m: 120, p: 26000 },
+    { id: 'art', c: 'Uñas', n: 'Diseño en dos uñas', d: 'Se suma a cualquier servicio de uñas', m: 15, p: 3000 },
+    { id: 'pedi', c: 'Uñas', n: 'Pedicuría con semi', d: 'Limado, cutículas y esmaltado', m: 75, p: 17000 },
+    { id: 'lift', c: 'Pestañas', n: 'Lifting de pestañas', d: 'Curva natural por 6 a 8 semanas, con tinte', m: 60, p: 16000 },
+    { id: 'ext', c: 'Pestañas', n: 'Extensiones pelo a pelo', d: 'Efecto clásico', m: 120, p: 28000 },
+    { id: 'vol', c: 'Pestañas', n: 'Extensiones volumen', d: 'Abanicos de 3 a 5 pelos', m: 150, p: 34000 },
+    { id: 'perf', c: 'Cejas', n: 'Perfilado de cejas', d: 'Con pinza e hilo, según tu rostro', m: 30, p: 7000 },
+    { id: 'lam', c: 'Cejas', n: 'Laminado de cejas', d: 'Peinado que dura 6 semanas', m: 45, p: 14000 },
+    { id: 'cera', c: 'Depilación', n: 'Cera, piernas completas', d: 'Cera descartable, apta piel sensible', m: 45, p: 12000 },
+    { id: 'rostro', c: 'Depilación', n: 'Cera, rostro', d: 'Bozo, mentón y patillas', m: 20, p: 5000 },
+    { id: 'lim', c: 'Facial', n: 'Limpieza facial profunda', d: 'Extracción, máscara y masaje', m: 60, p: 20000 }
+  ],
+  recursos: [
+    { id: 'cami', nombre: 'Cami', detalle: 'Uñas y cejas', categorias: ['Uñas', 'Cejas'], color: '#9b1030' },
+    { id: 'flor', nombre: 'Flor', detalle: 'Pestañas y cejas', categorias: ['Pestañas', 'Cejas'], color: '#6d3b8f' },
+    { id: 'sofi', nombre: 'Sofi', detalle: 'Depilación, facial y uñas', categorias: ['Depilación', 'Facial', 'Uñas'], color: '#c0567a' }
+  ]
+};
+
+/* ================= CONECTOR CON LA PLATAFORMA ================= */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const rnd = s => { const x = Math.sin(s) * 10000; return x - Math.floor(x); };
+const svcById = id => CLUB.servicios.find(s => s.id === id);
+const canDo = (r, ids) => ids.every(id => r.categorias.includes(svcById(id)?.c));
+const demo = {
+  disponibilidad(fecha, ids, recurso) {
+    const [, mo, d] = fecha.split('-').map(Number), now = new Date(), today = ymd(now) === fecha;
+    const m = ids.reduce((a, id) => a + svcById(id).m, 0), precio = ids.reduce((a, id) => a + svcById(id).p, 0);
+    const pool = CLUB.recursos.filter(r => (!recurso || r.id === recurso) && canDo(r, ids));
+    const busy = (r, t) => rnd(d * 17 + mo * 5 + (t / 30) * 13 + r.id.charCodeAt(0)) < .4;
+    const turnos = [];
+    for (let t = CLUB.abre * 60; t + m <= CLUB.cierra * 60; t += 30) {
+      if (today && t < now.getHours() * 60 + now.getMinutes() + 30) continue;
+      const libres = pool.filter(r => { for (let x = t; x < t + m; x += 30) if (busy(r, x)) return false; return true; });
+      if (libres.length) turnos.push({ inicio: `${fecha}T${pad(t / 60 | 0)}:${pad(t % 60)}:00-03:00`, recursos: libres.map(r => ({ id: r.id, precio })) });
+    }
+    return new Promise(r => setTimeout(() => r({ fecha, minutos: m, precio, turnos }), 200));
+  },
+  reservar(b, precio) { return new Promise(r => setTimeout(() => r({ id: 'demo', estado: 'pendiente_sena', total: precio, sena: Math.round(precio * CLUB.senaPorcentaje / 100), pagoUrl: null }), 600)); }
+};
+const api = {
+  async negocio() {
+    if (!CLUB.api) return null;
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}`); if (!r.ok) throw new Error(r.status); return r.json();
+  },
+  async disponibilidad(fecha, ids, recurso) {
+    if (!CLUB.api) return demo.disponibilidad(fecha, ids, recurso);
+    const q = new URLSearchParams({ fecha, servicios: ids.join(',') }); if (recurso) q.set('recurso', recurso);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/disponibilidad?${q}`); if (!r.ok) throw new Error(r.status); return r.json();
+  },
+  async reservar(body, precio) {
+    if (!CLUB.api) return demo.reservar(body, precio);
+    const r = await fetch(`${CLUB.api}/negocios/${CLUB.slug}/reservas`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.status === 409) { const e = new Error('ocupado'); e.code = 409; throw e; }
+    if (!r.ok) throw new Error(r.status); return r.json();
+  }
+};
+
+/* ================= PÁGINA ================= */
+const $ = id => document.getElementById(id);
+const money = n => '$' + Math.round(n).toLocaleString('es-AR');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const DN = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const COLORS = [['Cereza', '#9b1030'], ['Rojo clásico', '#c8102e'], ['Coral', '#ff6f61'], ['Fucsia', '#d6246e'], ['Rosa bebé', '#f4b6c2'], ['Nude', '#d8b4a0'], ['Lila', '#b79ad9'], ['Azul noche', '#1f2a5a'], ['Salvia', '#8fa889'], ['Chocolate', '#5a3328'], ['Negro', '#1b1b1b'], ['Blanco leche', '#f4f1ee']];
+const SHAPES = [['redonda', 'Redonda'], ['cuadrada', 'Cuadrada'], ['almendra', 'Almendra']];
+const FIN = [['brillo', 'Brillo'], ['mate', 'Mate'], ['francesita', 'Francesita'], ['glitter', 'Glitter']];
+const LASH = [['natural', 'Natural'], ['lifting', 'Lifting'], ['clasicas', 'Pelo a pelo'], ['volumen', 'Volumen']];
+const BROW = [['natural', 'Natural', 'naturales'], ['perfilada', 'Perfilada', 'perfiladas'], ['laminada', 'Laminada', 'laminadas']];
+const SKINS = [['#f3d2bf', '#d9ad97'], ['#dcab8b', '#bf8c6c'], ['#b07a55', '#8f5f40'], ['#6e4630', '#55341f']];
+
+const st = { tab: 'n', color: 0, shape: 'almendra', fin: 'brillo', skin: 1, lash: 'lifting', brow: 'laminada', serv: ['semi', 'art'], pro: 'any', day: 0, t: null, fname: '', fphone: '', look: true, disp: null, done: null };
+
+/* colour of the whole cover */
+function lum(h) { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }
+function paintPage() {
+  const c = COLORS[st.color][1], root = document.documentElement.style;
+  root.setProperty('--polish', c); root.setProperty('--on', lum(c) > .4 ? '#1d0d13' : '#ffffff');
+  $('issueColor').textContent = `Color de la semana: ${COLORS[st.color][0]}`;
+}
+
+/* ---------- hand ---------- */
+const FING = [{ x: 132, top: 92, w: 44, r: -7 }, { x: 182, top: 56, w: 46, r: -1.5 }, { x: 232, top: 74, w: 44, r: 4 }, { x: 278, top: 126, w: 38, r: 11 }];
+const THUMB = { x: 74, top: 232, w: 48, r: -38 };
+function nailPath(cx, top, w, shape) {
+  const x0 = cx - w / 2, x1 = cx + w / 2, yb = top + 52;
+  if (shape === 'almendra') return `M${x0} ${yb}L${x0} ${top + 4}Q${x0 + 2} ${top - 22} ${cx} ${top - 30}Q${x1 - 2} ${top - 22} ${x1} ${top + 4}L${x1} ${yb}Q${cx} ${yb + 7} ${x0} ${yb}Z`;
+  if (shape === 'cuadrada') return `M${x0} ${yb}L${x0} ${top - 12}Q${x0} ${top - 16} ${x0 + 5} ${top - 16}L${x1 - 5} ${top - 16}Q${x1} ${top - 16} ${x1} ${top - 12}L${x1} ${yb}Q${cx} ${yb + 7} ${x0} ${yb}Z`;
+  return `M${x0} ${yb}L${x0} ${top}A${w / 2} ${w / 2 + 4} 0 0 1 ${x1} ${top}L${x1} ${yb}Q${cx} ${yb + 7} ${x0} ${yb}Z`;
+}
+function finger(f, i, skin, shade) {
+  const fw = f.w + 16, nw = f.w - 6, base = 330, fx0 = f.x - fw / 2, col = COLORS[st.color][1];
+  const np = nailPath(f.x, f.top + 22, nw, st.shape), id = 'n' + i;
+  let coat = `<path d="${np}" fill="${st.fin === 'francesita' ? '#f6dede' : col}" stroke="rgb(0 0 0 / .12)"/>`;
+  if (st.fin === 'francesita') coat += `<g clip-path="url(#c${id})"><rect x="${f.x - 40}" y="${f.top - 20}" width="80" height="${st.shape === 'redonda' ? 30 : 34}" fill="${col}"/></g>`;
+  if (st.fin === 'glitter') coat += `<path d="${np}" fill="url(#gl)"/>`;
+  coat += st.fin !== 'mate' ? `<path d="M${f.x - nw / 2 + 7} ${f.top + 60}L${f.x - nw / 2 + 7} ${f.top + 12}" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>` : `<path d="${np}" fill="#fff" opacity=".08"/>`;
+  return `<g transform="rotate(${f.r} ${f.x} ${base})"><clipPath id="c${id}"><path d="${np}"/></clipPath>
+    <path d="M${fx0} ${base}L${fx0} ${f.top + 22}A${fw / 2} ${fw / 2} 0 0 1 ${fx0 + fw} ${f.top + 22}L${fx0 + fw} ${base}Z" fill="${skin}"/>
+    <path d="M${fx0 + fw - 9} ${base}L${fx0 + fw - 9} ${f.top + 34}A${fw / 2 - 2} ${fw / 2 - 2} 0 0 0 ${fx0 + fw / 2} ${f.top + 4}A${fw / 2} ${fw / 2} 0 0 1 ${fx0 + fw} ${f.top + 22}L${fx0 + fw} ${base}Z" fill="${shade}" opacity=".5"/>
+    <path d="M${fx0 + 10} ${f.top + 120}q${fw / 2 - 10} 6 ${fw - 20} 0M${fx0 + 12} ${f.top + 128}q${fw / 2 - 12} 5 ${fw - 24} 0" stroke="${shade}" stroke-width="2" fill="none" opacity=".7"/>
+    <g class="coat" style="animation-delay:${i * 70}ms">${coat}</g></g>`;
+}
+function handSVG() {
+  const [skin, shade] = SKINS[st.skin];
+  return `<defs><pattern id="gl" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.4" fill="#fff" opacity=".9"/><circle cx="7" cy="8" r="1" fill="#ffe7a8"/><circle cx="8" cy="2" r=".8" fill="#fff"/></pattern></defs>
+    <g transform="translate(44 -14) scale(.87)">${finger(THUMB, 4, skin, shade)}
+    <path d="M44 354Q60 328 100 306L114 298L108 410Q60 398 44 354Z" fill="${skin}"/><path d="M60 372Q84 384 106 380" stroke="${shade}" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M100 300C96 360 110 430 130 500L290 500C300 430 318 360 312 300Z" fill="${skin}"/>
+    <path d="M270 310C290 360 292 430 285 500L290 500C300 430 318 360 312 300Z" fill="${shade}" opacity=".5"/>
+    ${FING.map((f, i) => finger(f, i, skin, shade)).join('')}</g>`;
+}
+
+/* ---------- eye ---------- */
+const P0 = [62, 220], P1 = [200, 110], P2 = [338, 220];
+const bez = (t, a, b, c) => [(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * b[0] + t * t * c[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1]];
+function eyeSVG() {
+  const [skin, shade] = SKINS[st.skin];
+  const L = { natural: [22, 18, .3, 1.6], lifting: [26, 26, .95, 1.8], clasicas: [38, 34, .55, 1.9], volumen: [70, 40, .5, 1.5] }[st.lash];
+  const [n, len, lift, w] = L; let lashes = '';
+  for (let i = 0; i < n; i++) {
+    const t = .06 + (i / (n - 1)) * .9, [x, y] = bez(t, P0, P1, P2);
+    const dx = 2 * (1 - t) * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]), dy = 2 * (1 - t) * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]);
+    const k = Math.hypot(dx, dy), nx = dy / k, ny = -dx / k;
+    const l = len * (.55 + .45 * Math.sin(Math.PI * t)) * (st.lash === 'volumen' ? .85 + rnd(i) * .3 : 1);
+    const fan = (t - .5) * l * 1.1;
+    const ex = x + nx * l * .7 + fan, ey = y + ny * l * (.7 + lift * .5) - lift * l * .5;
+    const cx = x + nx * l * .5 + fan * .2, cy = y + ny * l * .2;
+    lashes += `<path class="lash" style="animation-delay:${(i % 12) * 25}ms" d="M${x.toFixed(1)} ${y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#1a0f0c" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  }
+  const B0 = [78, 118], B1 = [190, 36], B2 = [334, 92]; let brow = '';
+  const bn = st.brow === 'natural' ? 46 : 70, bw = st.brow === 'perfilada' ? .75 : 1;
+  for (let i = 0; i < bn; i++) {
+    const t = i / (bn - 1), [x, y] = bez(t, B0, B1, B2);
+    const thick = (st.brow === 'perfilada' ? 12 : 18) * (1 - t * .55) * bw + 4;
+    const off = (rnd(i * 3.1) - .5) * thick;
+    const ang = st.brow === 'laminada' ? -78 + (rnd(i) - .5) * 14 : -28 + t * 30 + (rnd(i) - .5) * 20;
+    const hl = st.brow === 'laminada' ? 15 : 13, a = ang * Math.PI / 180;
+    brow += `<path d="M${x.toFixed(1)} ${(y + off + thick * .4).toFixed(1)}l${(Math.cos(a) * hl).toFixed(1)} ${(Math.sin(a) * hl).toFixed(1)}" stroke="#3a2418" stroke-width="2.2" stroke-linecap="round" opacity="${.7 + rnd(i) * .3}"/>`;
+  }
+  const browBase = st.brow === 'perfilada' ? '' : `<path d="M80 128Q190 50 334 98Q200 76 80 128Z" fill="#3a2418" opacity=".22"/>`;
+  return `<defs><clipPath id="eyeC"><path d="M${P0}Q${P1} ${P2}Q200 300 ${P0}Z"/></clipPath><radialGradient id="ir" cx=".5" cy=".5" r=".5"><stop offset=".35" stop-color="#6b4a2b"/><stop offset="1" stop-color="#2e1d10"/></radialGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="${skin}"/>
+    <path d="M40 230Q200 60 360 230" fill="none" stroke="${shade}" stroke-width="10" opacity=".35"/>
+    ${browBase}<g>${brow}</g>
+    <path d="M${P0}Q${P1} ${P2}Q200 300 ${P0}Z" fill="#fbf7f4"/>
+    <g clip-path="url(#eyeC)"><circle cx="200" cy="212" r="56" fill="url(#ir)"/><circle cx="200" cy="212" r="24" fill="#120a06"/><circle cx="216" cy="196" r="9" fill="#fff" opacity=".9"/><path d="M${P0}Q${P1} ${P2}" stroke="${shade}" stroke-width="16" fill="none" opacity=".35"/></g>
+    <path d="M${P0}Q${P1} ${P2}" stroke="#1a0f0c" stroke-width="4" fill="none"/>
+    <path d="M${P0}Q200 300 ${P2}" stroke="${shade}" stroke-width="2.5" fill="none"/>
+    ${lashes}`;
+}
+
+function bottle(c, i) {
+  const [n, h] = c;
+  return `<button type="button" data-i="${i}" aria-label="${n}" title="${n}" aria-pressed="${i === st.color}"><svg viewBox="0 0 44 72" aria-hidden="true">
+    <ellipse class="bring" cx="22" cy="69" rx="16" ry="2.5" fill="currentColor" opacity="0"/>
+    <rect x="15" y="2" width="14" height="22" rx="3" fill="#1b1215"/><rect x="17" y="4" width="3" height="18" rx="1.5" fill="#fff" opacity=".25"/>
+    <rect x="13" y="22" width="18" height="6" rx="1" fill="#e8dfe2"/>
+    <rect x="5" y="27" width="34" height="40" rx="9" fill="${h}" stroke="rgb(0 0 0 / .18)"/>
+    <rect x="9" y="31" width="6" height="30" rx="3" fill="#fff" opacity=".35"/></svg></button>`;
+}
+function drawArt() {
+  $('art').innerHTML = st.tab === 'n' ? handSVG() : eyeSVG();
+  $('cname').textContent = st.tab === 'n'
+    ? `${COLORS[st.color][0]} · ${SHAPES.find(s => s[0] === st.shape)[1].toLowerCase()} · ${FIN.find(f => f[0] === st.fin)[1].toLowerCase()}`
+    : `Pestañas ${LASH.find(l => l[0] === st.lash)[1].toLowerCase()} · cejas ${BROW.find(b => b[0] === st.brow)[2]}`;
+}
+function drawCtl() {
+  $('sw').innerHTML = COLORS.map(bottle).join('');
+  const seg = (arr, v) => arr.map(s => `<button type="button" data-v="${s[0]}" aria-pressed="${s[0] === v}">${s[1]}</button>`).join('');
+  $('shape').innerHTML = seg(SHAPES, st.shape); $('finish').innerHTML = seg(FIN, st.fin);
+  $('lashes').innerHTML = seg(LASH, st.lash); $('brows').innerHTML = seg(BROW, st.brow);
+  const sk = SKINS.map((c, i) => `<button type="button" data-i="${i}" style="background:${c[0]}" aria-label="Tono de piel ${i + 1}" aria-pressed="${i === st.skin}"></button>`).join('');
+  $('skin').innerHTML = sk; $('skin2').innerHTML = sk;
+  $('tabN').setAttribute('aria-selected', st.tab === 'n'); $('tabL').setAttribute('aria-selected', st.tab === 'l');
+  $('ctlN').hidden = st.tab !== 'n'; $('ctlL').hidden = st.tab !== 'l';
+}
+const on = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fn(b); paintPage(); drawCtl(); drawArt(); drawTicket(); save(); });
+on('sw', b => st.color = +b.dataset.i);
+on('shape', b => st.shape = b.dataset.v);
+on('finish', b => st.fin = b.dataset.v);
+on('lashes', b => st.lash = b.dataset.v);
+on('brows', b => st.brow = b.dataset.v);
+on('skin', b => st.skin = +b.dataset.i);
+on('skin2', b => st.skin = +b.dataset.i);
+on('tabN', () => st.tab = 'n');
+on('tabL', () => st.tab = 'l');
+$('useLook').addEventListener('click', () => {
+  const add = st.tab === 'n' ? ['semi'] : [st.lash === 'lifting' || st.lash === 'natural' ? 'lift' : st.lash === 'volumen' ? 'vol' : 'ext', st.brow === 'laminada' ? 'lam' : 'perf'];
+  add.forEach(id => { if (!st.serv.includes(id)) st.serv.push(id); });
+  st.look = true; st.t = null; drawMenu(); loadSlots(); save();
+  $('turno').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  toast('Diseño sumado a tu turno');
+});
+
+/* ---------- menu ---------- */
+const CATS = [...new Set(CLUB.servicios.map(s => s.c))];
+function drawMenu() {
+  $('cols').innerHTML = CATS.map(c => `<div class="cat"><h3>${esc(c)}</h3>${CLUB.servicios.filter(s => s.c === c).map(s => `<button type="button" class="svc" data-id="${esc(s.id)}" aria-pressed="${st.serv.includes(s.id)}"><span class="dot"></span><b>${esc(s.n)}</b><span class="pr">${money(s.p)}</span><small>${esc(s.d)} · ${s.m} min</small></button>`).join('')}</div>`).join('');
+}
+$('cols').addEventListener('click', e => {
+  const b = e.target.closest('.svc'); if (!b) return; const id = b.dataset.id;
+  st.serv = st.serv.includes(id) ? st.serv.filter(x => x !== id) : [...st.serv, id];
+  st.t = null; drawMenu(); loadSlots(); save();
+});
+const chosen = () => st.serv.map(svcById).filter(Boolean);
+const mins = () => chosen().reduce((a, s) => a + s.m, 0);
+const total = () => chosen().reduce((a, s) => a + s.p, 0);
+
+/* ---------- booking ---------- */
+const days = [];
+for (let i = 0; days.length < 10; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() !== 0) days.push(d); }
+if (new Date().getHours() >= CLUB.cierra - 1 && ymd(days[0]) === ymd(new Date())) st.day = 1;
+const able = r => canDo(r, st.serv);
+async function loadSlots() {
+  st.disp = null; drawBook();
+  if (!st.serv.length || !CLUB.recursos.some(able)) { drawBook(); return; }
+  try { st.disp = await api.disponibilidad(ymd(days[st.day]), st.serv, st.pro === 'any' ? null : st.pro); }
+  catch { st.disp = { error: 1, turnos: [] }; }
+  drawBook();
+}
+function drawBook() {
+  if (st.pro !== 'any' && !able(CLUB.recursos.find(r => r.id === st.pro) || { categorias: [] })) st.pro = 'any';
+  $('pros').innerHTML = [{ id: 'any', nombre: 'La primera libre', detalle: 'Te damos más horarios', color: '#8a6a74', categorias: CATS }, ...CLUB.recursos].map(r => `<button type="button" data-v="${esc(r.id)}" ${r.id === 'any' || able(r) ? '' : 'disabled'} aria-pressed="${r.id === st.pro}"><i style="background:${esc(r.color || '#8a6a74')}">${r.id === 'any' ? '·' : esc(r.nombre[0])}</i><b>${esc(r.nombre)}</b><small>${esc(r.detalle)}</small></button>`).join('');
+  $('days').innerHTML = days.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === st.day}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('');
+  $('tlabel').textContent = mins() ? `Horarios donde entran tus ${mins()} minutos` : 'Horarios';
+  $('src').textContent = CLUB.api ? 'Horarios en vivo' : 'Modo demo: horarios simulados';
+  let h;
+  if (!st.serv.length) h = '<p>Marcá al menos un servicio del menú para ver horarios.</p>';
+  else if (!CLUB.recursos.some(able)) h = '<p>Ninguna profesional hace todo eso en un mismo turno. Reservá primero un área y después la otra.</p>';
+  else if (!st.disp) h = '<p>Buscando horarios…</p>';
+  else if (st.disp.error) h = '<p>No pudimos traer los horarios. Probá de nuevo en un rato.</p>';
+  else if (!st.disp.turnos.length) h = '<p>No hay lugar ese día para todo junto. Probá otro día u otra profesional.</p>';
+  else h = st.disp.turnos.map(x => `<button type="button" data-t="${esc(x.inicio)}" aria-pressed="${x.inicio === st.t}">${x.inicio.slice(11, 16)}</button>`).join('');
+  $('times').innerHTML = h;
+  drawTicket();
+}
+$('pros').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.pro = b.dataset.v; st.t = null; loadSlots(); save(); });
+$('days').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.day = +b.dataset.i; st.t = null; loadSlots(); save(); });
+$('times').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.t = b.dataset.t; drawBook(); save(); });
+
+function lookIcon() {
+  if (!st.serv.some(id => svcById(id)?.c === 'Uñas')) return '';
+  const c = COLORS[st.color][1];
+  return `<svg viewBox="8 -14 48 84" aria-hidden="true"><path d="${nailPath(32, 22, 26, st.shape)}" fill="${st.fin === 'francesita' ? '#f6dede' : c}" stroke="currentColor" stroke-width="1.5"/></svg>`;
+}
+function drawTicket() {
+  const tk = $('ticket'), d = days[st.day], c = chosen();
+  if (st.done) {
+    tk.innerHTML = `<h2>Turno reservado</h2><p id="okt"></p><p class="sample" style="margin:12px 0">${CLUB.api ? '' : 'Modo demo: no se guardó nada.'}</p><button class="btn" type="button" id="again">Sacar otro turno</button>`;
+    $('okt').textContent = st.done; $('again').onclick = () => { st.done = null; st.t = null; loadSlots(); save(); };
+    return;
+  }
+  const slot = st.disp?.turnos?.find(x => x.inicio === st.t);
+  const who = slot ? (st.pro !== 'any' ? st.pro : (slot.recursos[0].id || slot.recursos[0])) : null;
+  const whoN = who ? CLUB.recursos.find(r => r.id === who)?.nombre : (st.pro === 'any' ? 'La primera libre' : CLUB.recursos.find(r => r.id === st.pro)?.nombre);
+  const nails = c.some(s => s.c === 'Uñas'), lashes = c.some(s => s.c === 'Pestañas' || s.c === 'Cejas');
+  const look = [nails ? `${COLORS[st.color][0]}, ${st.shape}, ${FIN.find(f => f[0] === st.fin)[1].toLowerCase()}` : '', lashes ? `pestañas ${LASH.find(l => l[0] === st.lash)[1].toLowerCase()}, cejas ${BROW.find(b => b[0] === st.brow)[2]}` : ''].filter(Boolean).join(' · ');
+  tk.innerHTML = `<h2>Tu cita</h2>
+    ${look ? `<div class="look">${lookIcon()}<div><b>Tu diseño</b><br><span>${esc(look)}</span></div></div>` : ''}
+    <dl><dt>Servicios</dt><dd>${c.length ? c.map(s => esc(s.n)).join(', ') : 'Elegí en el menú'}</dd>
+    <dt>Duración</dt><dd>${mins() ? mins() + ' minutos' : '-'}</dd>
+    <dt>Cuándo</dt><dd>${st.t ? `${DL[d.getDay()]} ${d.getDate()}, ${st.t.slice(11, 16)} h` : 'Elegí un horario'}</dd>
+    <dt>Con</dt><dd>${esc(whoN || '')}</dd></dl>
+    <div class="tot"><span>Total<br><small>Seña ${money(total() * CLUB.senaPorcentaje / 100)}</small></span><b>${money(total())}</b></div>
+    <form id="fm"><label>Nombre<input id="fname" autocomplete="given-name" required></label>
+    <label>WhatsApp<input id="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="298 455 5555" required></label>
+    <button class="btn" type="submit" id="send" ${st.t && c.length ? '' : 'disabled'}>Reservar y pagar la seña</button></form>`;
+  $('fname').value = st.fname; $('fphone').value = st.fphone;
+  $('fname').oninput = e => { st.fname = e.target.value; save(); };
+  $('fphone').oninput = e => { st.fphone = e.target.value; save(); };
+  $('fm').onsubmit = async e => {
+    e.preventDefault(); const b = $('send'); b.disabled = true; b.textContent = 'Reservando…';
+    const body = { servicios: st.serv, recurso: who, inicio: st.t, cliente: { nombre: st.fname.trim(), telefono: st.fphone.replace(/\D/g, '') }, notas: look ? { diseno: look } : undefined };
+    try {
+      const res = await api.reservar(body, total());
+      if (res.pagoUrl) { location.href = res.pagoUrl; return; }
+      st.done = `${st.fname.trim()}, te esperamos el ${DL[d.getDay()]} ${d.getDate()} a las ${st.t.slice(11, 16)} con ${whoN}. ${look ? 'Tu diseño ya quedó anotado. ' : ''}Te llega el link de la seña por WhatsApp.`;
+      st.fname = ''; st.fphone = ''; drawTicket(); save();
+    } catch (err) {
+      if (err.code === 409) { toast('Ese horario se acaba de ocupar. Elegí otro.'); st.t = null; loadSlots(); }
+      else { toast('No se pudo reservar. Probá de nuevo.'); b.disabled = false; b.textContent = 'Reservar y pagar la seña'; }
+    }
+  };
+}
+
+let tt;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600); }
+function save() { window.claude?.hot?.snapshot?.(() => { const { disp, done, ...rest } = st; return rest; }); }
+async function start(d) {
+  if (d && Array.isArray(d.serv)) Object.assign(st, d, { disp: null, done: null });
+  try { const n = await api.negocio(); if (n) { CLUB.nombre = n.nombre; CLUB.servicios = n.servicios.map(s => ({ id: s.id, c: s.categoria, n: s.nombre, d: s.detalle || '', m: s.minutos, p: s.precio })); CLUB.recursos = n.recursos; } } catch { }
+  paintPage(); drawCtl(); drawArt(); drawMenu(); loadSlots();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
